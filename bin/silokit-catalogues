@@ -1,0 +1,52 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Rule localization.completeness in CI: checks every catalogue in the given directories (names, keys, the
+ * allowed ICU subset, the complete locale of each namespace, argument parity) and lists the keys each
+ * translation lacks, which fall back at run time.
+ *
+ *     silokit-catalogues [--default-locale=en] DIR...
+ *
+ * Exit status: 0 when the catalogues pass, 1 when one breaks a rule, 2 for bad usage.
+ */
+
+$autoload = $GLOBALS['_composer_autoload_path'] ?? dirname(__DIR__) . '/vendor/autoload.php';
+require $autoload;
+
+use SiloKit\Contracts\Error\ContractViolation;
+use SiloKit\Localization\Catalogues;
+
+$default = 'en';
+$dirs = [];
+foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--default-locale=')) {
+        $default = substr($arg, strlen('--default-locale='));
+    } elseif (str_starts_with($arg, '-')) {
+        fwrite(STDERR, "Unknown option {$arg}.\nUsage: silokit-catalogues [--default-locale=en] DIR...\n");
+        exit(2);
+    } else {
+        $dirs[] = $arg;
+    }
+}
+if ($dirs === []) {
+    fwrite(STDERR, "Usage: silokit-catalogues [--default-locale=en] DIR...\n");
+    exit(2);
+}
+
+try {
+    $catalogues = new Catalogues($dirs, $default);
+    $missing = $catalogues->check();
+} catch (ContractViolation $e) {
+    fwrite(STDERR, 'FAIL ' . $e->getMessage() . "\n");
+    exit(1);
+}
+foreach ($missing as $namespace => $locales) {
+    echo "ok {$namespace} (complete in {$catalogues->completeLocale($namespace)})\n";
+    foreach ($locales as $locale => $keys) {
+        echo $keys === [] ? "  {$locale}: complete\n" : "  {$locale} falls back for: " . implode(', ', $keys) . "\n";
+    }
+}
+exit(0);

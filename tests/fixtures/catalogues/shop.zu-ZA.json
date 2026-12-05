@@ -1,0 +1,7 @@
+{
+    "namespace": "shop",
+    "locale": "zu-ZA",
+    "messages": {
+        "shop.pay": "Khokha {amount} ku {name}"
+    }
+}

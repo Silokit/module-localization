@@ -1,0 +1,18 @@
+{
+    "namespace": "shop",
+    "locale": "en",
+    "messages": {
+        "shop.pay": "Pay {amount} to {name}",
+        "shop.cart": "Cart",
+        "shop.items": "{count, plural, one {# item} other {# items}}",
+        "shop.guests": "{count, plural, offset:1 =0 {nobody} =1 {{host}} one {{host} and # other} other {{host} and # others}}",
+        "shop.ready": "Ready on {day, date, short} at {at, time, short}",
+        "shop.share": "{share, number, percent} of {total, number, integer}",
+        "shop.owner": "{gender, select, female {her shop} male {his shop} other {their shop}}",
+        "shop.quoted": "It''s '{'literal'}' for {name}",
+        "shop.only_en": "English only",
+        "shop.hash": "{count, plural, other {'#' is #}}",
+        "shop.nested_hash": "{count, plural, other {{who, select, other {# stays}}}}",
+        "shop.apostrophe": "It''s ready"
+    }
+}

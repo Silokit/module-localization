@@ -1,0 +1,9 @@
+{
+    "namespace": "silokit.localization",
+    "locale": "en",
+    "messages": {
+        "silokit.localization.switcher.label": "Language",
+        "silokit.localization.errors.unknown_key": "This text is not available.",
+        "silokit.localization.errors.unsupported_locale": "{locale} is not one of the languages offered here."
+    }
+}

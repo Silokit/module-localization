@@ -1,0 +1,37 @@
+{
+    "name": "localization",
+    "version": "0.1.0",
+    "class": "optional",
+    "contracts_version": "^0.2",
+    "core_constraint": "^0.1",
+    "dependencies": [],
+    "capabilities": [
+        {
+            "id": "localization.locales",
+            "extension_contract": "SiloKit\\Contracts\\Localization\\Locales",
+            "extension_contract_version": "0.1.0"
+        },
+        {
+            "id": "localization.translator",
+            "extension_contract": "SiloKit\\Contracts\\Localization\\Translator",
+            "extension_contract_version": "0.1.0"
+        },
+        {
+            "id": "localization.formatter",
+            "extension_contract": "SiloKit\\Contracts\\Localization\\Formatter",
+            "extension_contract_version": "0.1.0"
+        }
+    ],
+    "permissions": {
+        "database": "none",
+        "network_hosts": [],
+        "secrets": [],
+        "actions": []
+    },
+    "events": {
+        "publishes": [],
+        "subscribes": []
+    },
+    "owner": "silokit-localization",
+    "isolation": "in_process_trusted"
+}

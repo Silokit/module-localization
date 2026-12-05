@@ -1,0 +1,7 @@
+{
+    "namespace": "shop",
+    "locale": "ar",
+    "messages": {
+        "shop.items": "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
+    }
+}

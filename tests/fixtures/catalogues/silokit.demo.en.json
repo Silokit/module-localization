@@ -1,0 +1,7 @@
+{
+    "namespace": "silokit.demo",
+    "locale": "en",
+    "messages": {
+        "silokit.demo.hello": "Hello"
+    }
+}
