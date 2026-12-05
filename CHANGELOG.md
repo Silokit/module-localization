@@ -2,6 +2,9 @@
 
 ## Unreleased (0.1.0-dev)
 
+- `IcuTranslator::textWithDefault()`: text for a request with no Silo context yet (public pages, sign-in), with the
+  application layer's default locale in place of the Silo's. Used by `symfony-bundle`.
+
 - **Translations and localization (D47, D50 L1–L9).** Contracts pinned at `860f52d`; needs
   `silokit/module-core-contracts` with the localization interfaces (`f5dd04b` or later).
   `LocalizationModule` (provider, `$kit->extension('localization')`):

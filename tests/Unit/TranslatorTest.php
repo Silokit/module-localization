@@ -52,6 +52,17 @@ final class TranslatorTest extends LocalizationTestCase
         self::assertSame('Cart', $t->text(Contexts::service('SILO-ZULU'), 'shop.cart', [], 'fr'), 'the chain has the Silo default, not its language');
     }
 
+    public function testWithoutASiloTheApplicationDefaultStandsInForTheSilos(): void
+    {
+        $counts = new FallbackCounts();
+        $t = self::translator($counts);
+
+        self::assertSame('Trolley', $t->textWithDefault('en-ZA', 'shop.cart', [], 'af'));
+        self::assertSame('Inqola', $t->textWithDefault('EN-za', 'shop.cart', [], 'zu-ZA'));
+        self::assertSame(['key' => 'shop.cart', 'requested' => 'af', 'found' => 'en-ZA', 'count' => 1], $counts->counts()[0]);
+        self::assertRefused(fn () => $t->textWithDefault('en_ZA', 'shop.cart', [], 'en'));
+    }
+
     public function testPluralsUseTheRulesOfTheLocaleTheMessageWasFoundIn(): void
     {
         $t = self::translator();

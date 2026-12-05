@@ -26,10 +26,21 @@ final class IcuTranslator implements Translator
 
     public function text(SiloContext $context, string $key, array $params, string $locale): string
     {
+        return $this->textWithDefault($this->locales->default($context), $key, $params, $locale);
+    }
+
+    /**
+     * The same, for a request with no Silo context yet (a public page, the sign-in screen): $default stands
+     * in for the Silo default, and is the application layer's `localization.default_locale`.
+     *
+     * @param array<string, string|int|\SiloKit\Contracts\Localization\ZonedTime> $params
+     */
+    public function textWithDefault(string $default, string $key, array $params, string $locale): string
+    {
         $locale = LocaleRules::canonical($locale);
         $namespace = $this->catalogues->namespaceOf($key);
         LocaleRules::messageKey($namespace, $key);
-        $chain = LocaleRules::fallbackChain($locale, $this->locales->default($context), $this->catalogues->completeLocale($namespace));
+        $chain = LocaleRules::fallbackChain($locale, LocaleRules::canonical($default), $this->catalogues->completeLocale($namespace));
         try {
             $found = LocaleRules::lookup($key, $chain, $this->catalogues->of($namespace));
         } catch (ContractViolation) {
