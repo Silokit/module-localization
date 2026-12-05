@@ -44,6 +44,9 @@ final class ModuleTest extends LocalizationTestCase
         }
         self::assertSame(['localization.default_locale', 'localization.supported_locales'], array_column($definitions, 'key'));
         self::assertSame(['en-ZA', 'zu-ZA'], $definitions[1]['default']);
+        self::assertSame('zhx-Hant-419', SettingRules::checkValue($definitions[0], 'zhx-Hant-419'), 'the longest locale, 12 characters');
+        self::assertSame(['zhx-Hant-419'], SettingRules::checkValue($definitions[1], ['zhx-Hant-419']));
+        self::assertRefused(fn () => SettingRules::checkValue($definitions[0], 'en-za'));
         self::assertRefused(fn () => LocalizationModule::settingDefinitions('fr', ['en']));
     }
 

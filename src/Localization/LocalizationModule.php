@@ -99,7 +99,7 @@ final class LocalizationModule implements Provider, Extension
                 'default' => $default,
                 'overridable_at' => ['application', 'silo'],
                 'sensitive' => false,
-                'max_length' => 11,
+                'max_length' => 12,
                 'pattern' => '[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?',
             ],
             [
@@ -110,7 +110,7 @@ final class LocalizationModule implements Provider, Extension
                 'overridable_at' => ['application', 'silo'],
                 'sensitive' => false,
                 'max_items' => LocaleRules::MAX_SUPPORTED,
-                'item_max_length' => 11,
+                'item_max_length' => 12,
             ],
         ];
     }
